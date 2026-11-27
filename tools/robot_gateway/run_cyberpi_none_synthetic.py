@@ -22,7 +22,7 @@ from typing import Protocol, runtime_checkable
 ROOT = Path("/Users/debb/dev/soga-clean")
 HERE = Path(__file__).absolute()
 MANIFEST = HERE.with_name("cyberpi-none-runtime-manifest.json")
-MANIFEST_SHA = "a5eda5cc415b290d651cd69466e0eb00cc377f4e7ba7c5c699fe95485980dc69"
+MANIFEST_SHA = "1a83074589b506b4e5b258cb44d9c5804a9079b6c7adfcc81e12df57159d9b12"
 EVIDENCE_ROOT = Path("/Users/debb/dev/research-evidence/soga/evidence")
 EXCLUDED = ["?? knowledge/proposals/PI_ROUTINE_TOOL_APPROVAL_DELEGATION_PROPOSAL_2026-09-08.md"]
 DENY_PROCESS = {"subprocess.Popen", "os.system", "os.fork", "os.forkpty", "os.exec",

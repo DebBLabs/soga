@@ -77,6 +77,13 @@ six package paths plus `knowledge/strategy/DECISION_LOG.md` and
 `knowledge/working/CURRENT_STATE.md` are permitted from the package basis
 through physical execution. The only additional paths permitted are:
 
+- `robot_gateway/CYBERPI_NONE_OBSERVATION_V3.md`
+- `robot_gateway/cyberpi_none_observation_v3.py`
+- `tests/test_cyberpi_none_observation_v3.py`
+- `tools/robot_gateway/cyberpi-none-v3-runtime-manifest.json`
+- `tools/robot_gateway/run_cyberpi_none_physical_v3.py`
+- `tools/robot_gateway/run_cyberpi_none_synthetic_v3.py`
+- `tools/robot_gateway/cyberpi_worker_bootstrap_regression_v3.py`
 - `knowledge/proposals/IIW_MBOT2_CYBERPI_PROTOCOL_VERIFICATION_PROPOSAL_2026-11-05.md`
 - `robot_gateway/cyberpi_f3f4_protocol.py`
 - `robot_gateway/CYBERPI_PROTOCOL_VERIFICATION.md`
@@ -148,7 +155,7 @@ must be resolved before any Speak execution.
 ## CyberPi observation revision 3 coexistence
 
 The unchanged D-199 repository basis and presentation checks allow these
-exact six CyberPi paths only as additions.
+exact seven CyberPi paths only as additions.
 
 - `robot_gateway/CYBERPI_NONE_OBSERVATION_V3.md`
 - `robot_gateway/cyberpi_none_observation_v3.py`
@@ -156,6 +163,7 @@ exact six CyberPi paths only as additions.
 - `tools/robot_gateway/cyberpi-none-v3-runtime-manifest.json`
 - `tools/robot_gateway/run_cyberpi_none_physical_v3.py`
 - `tools/robot_gateway/run_cyberpi_none_synthetic_v3.py`
+- `tools/robot_gateway/cyberpi_worker_bootstrap_regression_v3.py`
 
 Existing protocol and observation v2 artifacts remain historical-only.
 The operator runtime receives reviewed D-199 dependency hash updates.

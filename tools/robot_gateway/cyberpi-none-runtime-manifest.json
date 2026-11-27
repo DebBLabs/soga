@@ -5,7 +5,7 @@
     "robot_gateway/CYBERPI_NONE_OBSERVATION.md": "45aea9d45bf0b954a12c4ed7782835a68ef3ff76389dd584f90db65ba34ee4f2",
     "robot_gateway/cyberpi_none_observation.py": "2a8c7175d960032a6364d9a4b961cb48662619ed354fd55d9ef9426b03d7b2dc",
     "tests/test_robot_gateway_cyberpi_none_observation.py": "66347c0f1aa957e05f3917480ab92c395b8d198861170bb06f6d3544fb989c1a",
-    "robot_gateway/cyberpi_f3f4_protocol.py": "57189ba2841802f6ca507c14d82bf96e2965268c41e7cb36ecc380c31599d805"
+    "robot_gateway/cyberpi_f3f4_protocol.py": "fd246c9062e2980781d1e73630907432dc551337c97b2ebd2a2da5573d660763"
   },
   "protected": {
     "/Users/debb/dev/soga-clean/iiw_fictional_parent/README.md": "ec58edd4fceafbecf51c7103f25591cb5f686c277a291ef2433b1e18ac3a3a92",
@@ -57,12 +57,12 @@
     "/Users/debb/dev/soga-clean/tests/test_robot_gateway_misty_phase.py": "06aadc95bfd035ddb04a94e3d178af3f902a73e3f273f7d223ee32a871fa6c75",
     "/Users/debb/dev/soga-clean/tools/robot_gateway/misty-phase-runtime-manifest.json": "27c0758984fa0653652d52cd8d47c45276fe357a6888f0f9b232c5037bd45aa6",
     "/Users/debb/dev/soga-clean/tools/robot_gateway/run_static_and_synthetic_tests.py": "a5e17e25d61dfb089ccdd8447b73337dcc60a7c7eff5c5f211a8990b2c46063e",
-    "/Users/debb/dev/soga-clean/robot_gateway/STOP_ONLY_VERIFICATION.md": "d6e6bd2f2a6d4669d2b784155fa8a6236f0b95494ce6199e8d735986455bee64",
+    "/Users/debb/dev/soga-clean/robot_gateway/STOP_ONLY_VERIFICATION.md": "695f93304773df7b07f7cd525d54423eac9f60170c430ff5a3f9c40b54c8857a",
     "/Users/debb/dev/soga-clean/robot_gateway/misty_stop_probe.py": "238acf403a0b7cf1f4b11ba8dd98edcd0675df5acbaed7e06b29db2b2e4cc614",
-    "/Users/debb/dev/soga-clean/tests/test_robot_gateway_misty_stop_only_probe.py": "0e48d2bee3a0d53d8c7d2a294b0d1e29e9c16dd2a71da424fd339188da406680",
-    "/Users/debb/dev/soga-clean/tools/robot_gateway/misty-stop-only-runtime-manifest.json": "f4a84b8b1a3e732009afeaf56ba443177c7acf62844ce25074cb4cad0761ab99",
-    "/Users/debb/dev/soga-clean/tools/robot_gateway/run_misty_stop_only_probe.py": "fa9cf1650124f50028c7146610503ceb509729ea5d7b5fe6bf9faed217f00270",
-    "/Users/debb/dev/soga-clean/tools/robot_gateway/run_misty_stop_only_synthetic_tests.py": "1075c9c2528544b35a1e4b29c15cd632cc7cabeb7f45ac895ac1ba76cb4af867",
+    "/Users/debb/dev/soga-clean/tests/test_robot_gateway_misty_stop_only_probe.py": "19f7d4a6b1683e49c0fd82b05ad304576a75cd0d651a9d9f9e086fa67959633f",
+    "/Users/debb/dev/soga-clean/tools/robot_gateway/misty-stop-only-runtime-manifest.json": "74160fb2b0a40191b730b2043d86bc9a8e3dd30b2b14909aa41dd98f57c1152d",
+    "/Users/debb/dev/soga-clean/tools/robot_gateway/run_misty_stop_only_probe.py": "78b01796554a0f111a4cb8b3c456cbb294e2a79170f3b101d4a59ed32e3734e2",
+    "/Users/debb/dev/soga-clean/tools/robot_gateway/run_misty_stop_only_synthetic_tests.py": "48228819535edc952fa4baf5a6e85d767cac9739f96c2a0f2013315b333f3324",
     "/Users/debb/dev/permission-to-speak-work/permission-to-speak/.gitignore": "9db41820090214cd11b0682d9e420709288fa5e1de26dcb1fb452470c7c2ed81",
     "/Users/debb/dev/permission-to-speak-work/permission-to-speak/AUTHORIZATION_2026-10-03.md": "2da3ac51e6265acbd9a8dcb001999d711bd2b46c50afbccc5300673187bfacda",
     "/Users/debb/dev/permission-to-speak-work/permission-to-speak/BUILDER_REPORT.md": "d146fdc8ba1ffa0943bda257750c1f91ba699cd1bf569a645b76c9e54f81bf65",
@@ -116,9 +116,9 @@
     "/Users/debb/dev/permission-to-speak-work/permission-to-speak/tracing/trace.swift": "07d586f32927fb74049e2e4794e224500dcec4ac70629583353ac37969ca2ed2",
     "/Users/debb/dev/permission-to-speak-work/permission-to-speak/warmup.sh": "e5615e3629547fc09bb7755dc6dc407582ac787476b56c9d7ae5a224962d12f2",
     "/Users/debb/dev/soga-clean/robot_gateway/CYBERPI_PROTOCOL_VERIFICATION.md": "f9eaf386a7dcf0a5fb464c33f355f9d4fc422edeb13c605aafc3020413587147",
-    "/Users/debb/dev/soga-clean/tests/test_robot_gateway_cyberpi_protocol.py": "bc23f436a1eca2df2417ac89cf052c183757df752791923dc774991013a1d3ea",
-    "/Users/debb/dev/soga-clean/tools/robot_gateway/run_cyberpi_protocol_tests.py": "9e2dd66433a1f6a0f877d7601fc3e29f9c26717ae3d92eeffb4690a6b4b5b330",
-    "/Users/debb/dev/soga-clean/tools/robot_gateway/cyberpi-protocol-runtime-manifest.json": "4d05c17577218fc74a91b6eac1d7515658652c51b502ecbcac21ab1dfab9ae1e",
+    "/Users/debb/dev/soga-clean/tests/test_robot_gateway_cyberpi_protocol.py": "d4f3e59811ea4cf723c162b7ad21c326893cb35b252f9b333ffe370d5845ca2f",
+    "/Users/debb/dev/soga-clean/tools/robot_gateway/run_cyberpi_protocol_tests.py": "2bdf585d2eb757196123df2023d1d31300549bd7abb509a290f044eced829856",
+    "/Users/debb/dev/soga-clean/tools/robot_gateway/cyberpi-protocol-runtime-manifest.json": "40eafbd53aa6e0085f0d83d01a8ff9b76d5a17fb7f816b6f2ef7e2a7df1582ca",
     "/Users/debb/.codex/.chatgpt-projects/g-p-67f534560c7c8191b0c173e830e9c1a2/robot-gateway-work/proposals/MBOT2_FIRST_PROTOCOL_OBSERVATION_R2_2026-11-09.md": "e4f77a818fd291a69f853d86df9d24cc3afac3bd3c65bb456c060ca4db20f398"
   },
   "modules": [

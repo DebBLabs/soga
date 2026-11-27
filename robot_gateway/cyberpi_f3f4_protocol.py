@@ -104,7 +104,7 @@ def _validated_response(frame, python_fixture):
         raise ValueError("footer")
     value = payload.decode("utf-8")
     if python_fixture:
-        if value not in ("{'ret': None}", '{"ret": None}'):
+        if value not in ("{'ret': None}", '{"ret": None}', '{"ret":None}'):
             raise ValueError("python_fixture")
         return index, ("python_none", None)
     obj = json.loads(value, object_pairs_hook=_object, parse_constant=_invalid_constant)

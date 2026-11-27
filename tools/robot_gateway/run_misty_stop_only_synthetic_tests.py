@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path("/Users/debb/dev/soga-clean")
 PRESENTATION = Path("/Users/debb/dev/permission-to-speak-work/permission-to-speak")
 MANIFEST = ROOT / "tools/robot_gateway/misty-stop-only-runtime-manifest.json"
-MANIFEST_SHA256 = "fb703622518ec514b8d8a34f05d502e0ba74dc803ced34d904c05c1c6e065a74"
+MANIFEST_SHA256 = "74160fb2b0a40191b730b2043d86bc9a8e3dd30b2b14909aa41dd98f57c1152d"
 TEST_MODULE = ROOT / "tests/test_robot_gateway_misty_stop_only_probe.py"
 EXPECTED_STATUS = ["?? knowledge/proposals/PI_ROUTINE_TOOL_APPROVAL_DELEGATION_PROPOSAL_2026-09-08.md"]
 PACKAGE_PATHS = {
@@ -28,6 +28,7 @@ PACKAGE_PATHS = {
 }
 # The separately reviewed CyberPi package may coexist only as new paths.
 CYBERPI_ADDITION_PATHS = {
+    "tools/robot_gateway/cyberpi_worker_bootstrap_regression_v3.py",
     "robot_gateway/CYBERPI_NONE_OBSERVATION_V3.md",
     "robot_gateway/cyberpi_none_observation_v3.py",
     "tests/test_cyberpi_none_observation_v3.py",

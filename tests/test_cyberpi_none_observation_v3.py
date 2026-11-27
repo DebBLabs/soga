@@ -85,6 +85,36 @@ class ObservationTests(unittest.TestCase):
             self.assertEqual(result["interpretation"]["kind"], "unparseable")
             self.assertEqual(result["response_hex"], io.response.hex() if io.response else response_frame(b'{"ret":null}', mode, index).hex())
 
+    def test_observed_compact_none_classification_and_capture(self):
+        raw = bytes.fromhex("f3051200280101000c007b22726574223a4e6f6e657d87f4")
+        expected = {"kind": "python_none", "value": None, "scope": "one_candidate_only"}
+        self.assertEqual(observation.classify_response(raw, protocol), expected)
+        io = FakeIO()
+        io.response = raw
+        result = self.run_fake(io)
+        self.assertEqual(result["interpretation"], expected)
+        self.assertEqual(result["response_hex"], raw.hex())
+        self.assertEqual(io.write_count, 1)
+
+    def test_observed_none_bad_frames_and_unregistered_forms_preserve_raw(self):
+        raw = bytes.fromhex("f3051200280101000c007b22726574223a4e6f6e657d87f4")
+        checksum_bad = raw[:-2] + bytes((raw[-2] ^ 1, raw[-1]))
+        samples = [checksum_bad, response_frame(b'{"ret":None}', mode=0),
+                   response_frame(b'{"ret":None}', index=2)]
+        samples.extend(response_frame(payload) for payload in
+                       (b"{'ret':None}", b'{"ret":none}', b'{"ret":Nonex}', b'{"ret":None }'))
+        for sample in samples:
+            with self.subTest(raw_hex=sample.hex()):
+                self.assertEqual(observation.classify_response(sample, protocol),
+                                 {"kind": "unparseable", "raw_hex": sample.hex()})
+                io = FakeIO()
+                io.response = sample
+                result = self.run_fake(io)
+                self.assertEqual(result["interpretation"]["kind"], "unparseable")
+                self.assertEqual(result["response_hex"], sample.hex())
+        self.assertEqual(observation.classify_response(response_frame(b'{"ret":0}'), protocol),
+                         {"kind": "unregistered_return", "value": 0})
+
     def test_boot_limit_aborts_without_write(self):
         io = FakeIO()
         io.boot_data = b"x" * 4096

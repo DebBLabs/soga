@@ -93,6 +93,36 @@ class ProtocolTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             protocol.parse_complete(frame(), 1, python_fixture=True)
 
+    def test_observed_compact_none_direct_and_every_stream_split(self):
+        # Exact saved response, replayed offline; this is not device authentication.
+        raw = bytes.fromhex("f3051200280101000c007b22726574223a4e6f6e657d87f4")
+        self.assertEqual(protocol.parse_complete(raw, 1, python_fixture=True), ("python_none", None))
+        with self.assertRaises(ValueError):
+            protocol.parse_complete(raw, 1)
+        for split in range(len(raw) + 1):
+            with self.subTest(split=split):
+                stream = protocol.ResponseStream(python_fixture=True)
+                stream.expect(1)
+                self.assertEqual(stream.feed(raw[:split]) + stream.feed(raw[split:]), [("python_none", None)])
+                self.assertEqual(stream.rejections, [])
+
+    def test_observed_none_preserves_integrity_and_index_guards(self):
+        raw = bytes.fromhex("f3051200280101000c007b22726574223a4e6f6e657d87f4")
+        for sample, expected, reason in (
+            (change(raw, -2, raw[-2] ^ 1), 1, "payload_checksum"),
+            (change(raw, 5, 0), 1, "mode"),
+            (raw, 2, "index"),
+        ):
+            with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, reason):
+                protocol.parse_complete(sample, expected, python_fixture=True)
+
+    def test_compact_none_allowlist_does_not_normalize_or_accept_numbers(self):
+        for payload in (b"{'ret':None}", b'{"ret":none}', b'{"ret":Nonex}',
+                        b'{"ret":None }', b' {"ret":None}', b'{"ret":0}'):
+            with self.subTest(payload=payload), self.assertRaisesRegex(ValueError, "python_fixture"):
+                protocol.parse_complete(frame(payload), 1, python_fixture=True)
+        self.assertEqual(protocol.parse_complete(frame(b'{"ret":0}'), 1), ("json_return", 0))
+
     def test_noise_invalid_headers_and_active_false_header(self):
         stream = protocol.ResponseStream()
         stream.expect(1)

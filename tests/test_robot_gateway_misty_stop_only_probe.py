@@ -610,6 +610,38 @@ class MistyStopProbeTests(unittest.TestCase):
             with self.subTest(overrides=overrides), self.assertRaisesRegex(RuntimeError, "^" + error + "$"):
                 observe(**overrides)
 
+        helper = "tools/robot_gateway/cyberpi_worker_bootstrap_regression_v3.py"
+        self.assertEqual(physical_runner.CYBERPI_ADDITION_PATHS, synthetic_runner.CYBERPI_ADDITION_PATHS)
+        self.assertIn(helper, cyberpi)
+
+        def observe_synthetic(*, changed=base, additions=()):
+            def fake_git(*args, cwd=synthetic_runner.ROOT, allowed=(0,)):
+                if "diff" in args:
+                    self.assertIn("--no-renames", args)
+                    values = additions if "--diff-filter=A" in args else changed
+                    return "\n".join(sorted(values))
+                if "merge-base" in args:
+                    return ""
+                if "rev-parse" in args:
+                    return "presentation-head\n" if cwd == synthetic_runner.PRESENTATION else "package-head\n"
+                raise AssertionError(args)
+            with patch.object(synthetic_runner, "git", fake_git):
+                return synthetic_runner.verify_basis(manifest)
+
+        for controller, observer in (("physical", observe), ("synthetic", observe_synthetic)):
+            with self.subTest(controller=controller, case="exact_helper_addition"):
+                self.assertEqual(set(observer(changed=base | {helper}, additions={helper})["changed_paths"]), base | {helper})
+            for case, changed, additions in (
+                ("helper_modification", base | {helper}, set()),
+                ("renamed_to_helper", base | {helper, "tools/robot_gateway/previous_helper.py"}, {helper}),
+                ("renamed_from_helper", base | {helper, helper + ".renamed"}, {helper + ".renamed"}),
+                ("similar_name", base | {helper + ".bak"}, {helper + ".bak"}),
+                ("similar_version", base | {helper.replace("_v3.py", "_v4.py")}, {helper.replace("_v3.py", "_v4.py")}),
+                ("arbitrary_addition", base | {"tools/robot_gateway/unlisted.py"}, {"tools/robot_gateway/unlisted.py"}),
+            ):
+                with self.subTest(controller=controller, case=case), self.assertRaisesRegex(RuntimeError, "^repository_basis_mismatch$"):
+                    observer(changed=changed, additions=additions)
+
     def test_50_manifest_verification_returns_all_observed_maps(self):
         manifest = json.loads((ROOT / "tools/robot_gateway/misty-stop-only-runtime-manifest.json").read_text(encoding="utf-8"))
         expected_by_path = {}
