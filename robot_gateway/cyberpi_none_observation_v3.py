@@ -9,8 +9,8 @@ WRITE_SECONDS = 0.5
 RESPONSE_SECONDS = 2.0
 WALL_SECONDS = 18.0
 USB_STARTUP_EVIDENCE_SHA256 = "10d86396e771db383e2989712883a05cef4ca9f89ca748f7c030b958af0cdb7f"
-EXECUTION_POLICY = "cold_sign_supported_usb_shield_on_v2"
-APPROVAL_REFERENCE_PREFIX = "cold-sign-shield-on-lifted-connected-stop-uncertain-v2."
+EXECUTION_POLICY = "cold_sign_supported_usb_shield_on_untimed_v3"
+APPROVAL_REFERENCE_PREFIX = "cold-sign-shield-on-untimed-v3."
 MISTY_UNITS = [
     {"unit": "Misty A urn:debblabs:misty-a:20221304273", "state": "powered_off", "excluded": True},
     {"unit": "Misty B urn:debblabs:misty-b:20193802932", "state": "powered_off", "excluded": True},
@@ -274,7 +274,7 @@ def validate_preflight(preflight, now, device=None):
     if (type(now) not in (int, float) or not math.isfinite(now)
             or type(preflight["observed_at"]) not in (int, float)
             or not math.isfinite(preflight["observed_at"]) or preflight["observed_at"] <= 0
-            or not 0 <= now - preflight["observed_at"] <= 120):
+            or now < preflight["observed_at"]):
         raise RuntimeError("stale_preflight")
     validate_device_claim(preflight["device_path"], preflight["device_rdev"])
     if device is None:
@@ -287,7 +287,7 @@ def validate_preflight(preflight, now, device=None):
 
 def validate_authority(authority, request_hash, preflight_hash, attempt_id, verify):
     required = {"stable_request_sha256", "preflight_sha256", "attempt_id", "approved_by",
-                "approval_reference", "approved_at", "expires_at", "attempts",
+                "approval_reference", "approved_at", "expiration_policy", "attempts",
                 "accept_candidate_uncertainty", "accept_reset_uncertainty"}
     if type(authority) is not dict or set(authority) != required:
         raise RuntimeError("physical_authority_required")
@@ -303,9 +303,9 @@ def validate_authority(authority, request_hash, preflight_hash, attempt_id, veri
             or type(authority["attempts"]) is not int or authority["attempts"] != 1
             or authority["accept_candidate_uncertainty"] is not True
             or authority["accept_reset_uncertainty"] is not True
-            or type(authority["approved_at"]) is not int or type(authority["expires_at"]) is not int
-            or not 0 <= authority["approved_at"] < authority["expires_at"] < 10_000_000_000
-            or authority["expires_at"] - authority["approved_at"] > 120):
+            or type(authority["approved_at"]) is not int
+            or not 0 < authority["approved_at"] < 10_000_000_000
+            or authority["expiration_policy"] != "until_single_attempt_or_operator_cancel"):
         raise RuntimeError("physical_authority_required")
     if verify() is not True:
         raise RuntimeError("approval_signature_required")
@@ -360,21 +360,23 @@ def remaining(preflight, authority, sample, previous=None):
         if (wall < earlier_wall or monotonic < earlier_mono
                 or abs((wall - earlier_wall) - (monotonic - earlier_mono)) > 1):
             raise RuntimeError("clock_discontinuity")
-    observed, approved, expiry = (
-        preflight["observed_at"], authority["approved_at"], authority["expires_at"]
-    )
-    if not all(type(value) in (float, int) and 0 < value < 1e12
-               for value in (observed, approved, expiry)):
+    observed, approved = preflight.get("observed_at"), authority.get("approved_at")
+    if (not all(type(value) in (float, int) and 0 < value < 1e12
+                for value in (observed, approved))
+            or not observed <= approved <= wall
+            or authority.get("expiration_policy") != "until_single_attempt_or_operator_cancel"):
         raise RuntimeError("invalid_gate_timestamp")
-    if not observed <= approved <= wall < expiry <= observed + 120:
-        raise RuntimeError("preflight_or_approval_expired")
-    return expiry - wall
+    # This is a local worker-open budget, never an approval lifetime.
+    return 20.0
 
 
 def open_cutoff(preflight, authority, initial, final):
-    start_budget = remaining(preflight, authority, initial)
-    final_budget = remaining(preflight, authority, final, initial)
-    return min(initial[1] + start_budget, final[1] + final_budget)
+    remaining(preflight, authority, initial)
+    remaining(preflight, authority, final, initial)
+    cutoff = initial[1] + 20.0
+    if final[1] >= cutoff:
+        raise RuntimeError("local_open_budget_exhausted")
+    return cutoff
 
 
 def check_open(preflight, authority, parent_sample, cutoff, sample):
@@ -396,7 +398,8 @@ def reserve_attempt(create, persist, sync_parent):
 
 
 def physical_limits():
-    return {"preflight_seconds": 120, "clock_divergence_seconds": 1,
+    return {"approval_expiry": "none_single_attempt", "open_after_parent_seconds": 20,
+            "powered_stop_seconds": 65, "clock_divergence_seconds": 1,
             "boot_seconds": BOOT_SECONDS, "quiet_seconds": QUIET_SECONDS,
             "boot_bytes": BOOT_LIMIT, "write_calls": 1, "frame_bytes": len(FRAME),
             "write_ready_seconds": WRITE_SECONDS, "response_seconds": RESPONSE_SECONDS,

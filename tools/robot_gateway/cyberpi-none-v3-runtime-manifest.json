@@ -11,12 +11,14 @@
     ]
   ],
   "physical_limits": {
+    "approval_expiry": "none_single_attempt",
     "boot_bytes": 4096,
     "boot_seconds": 12,
     "capture_seconds": 20,
     "clock_divergence_seconds": 1,
     "frame_bytes": 16,
-    "preflight_seconds": 120,
+    "open_after_parent_seconds": 20,
+    "powered_stop_seconds": 65,
     "quiet_seconds": 1,
     "response_bytes": 1024,
     "response_seconds": 2,
@@ -171,15 +173,15 @@
     "/Users/debb/dev/soga-clean/tools/robot_gateway/run_operator_runtime_synthetic.py": "cde9a0035b4cc0508e86a9008994d8880369ae2bc5f9c021eee411cf31b9232b",
     "/Users/debb/dev/soga-clean/tools/robot_gateway/run_static_and_synthetic_tests.py": "a5e17e25d61dfb089ccdd8447b73337dcc60a7c7eff5c5f211a8990b2c46063e"
   },
-  "repository_basis": "10b9dd657d564e80deec80a044776b7711ffeb06",
+  "repository_basis": "51d19d07915937160747b9177d228de1f1429e08",
   "schema": "cyberpi-none-runtime-v3",
   "sources": {
-    "robot_gateway/CYBERPI_NONE_OBSERVATION_V3.md": "4ae28c98964af42b978658ef54e2400eb7fbead3367bee7c918b8d56e94b3f01",
+    "robot_gateway/CYBERPI_NONE_OBSERVATION_V3.md": "434df792cd6e80394e5c8672475f5a160cb0b2943940c2db7d1104ac53889b5c",
     "robot_gateway/cyberpi_f3f4_protocol.py": "57189ba2841802f6ca507c14d82bf96e2965268c41e7cb36ecc380c31599d805",
-    "robot_gateway/cyberpi_none_observation_v3.py": "c79a226d423f363bf9d20040d0c7a9a3afd028da446ee420a04134e3ccb4cccd",
-    "tests/test_cyberpi_none_observation_v3.py": "14f1482baefcd2621d5555f32108cacc8d70a4b754c1d3b1d848ee0b5c434a78"
+    "robot_gateway/cyberpi_none_observation_v3.py": "f145203e2c06350f334d43304b983262df33172a1883e522a295a524f0e8fa1c",
+    "tests/test_cyberpi_none_observation_v3.py": "ea137b0d274e31b4dd52704d6a7b6f1327fff863f04f68367961a9595e7fec36"
   },
-  "test_count": 36,
+  "test_count": 40,
   "tests": [
     [
       "none_observation_tests",

@@ -222,7 +222,7 @@ class SerialLayerTests(unittest.TestCase):
 
     def test_expiry_in_open_seam_makes_no_syscall(self):
         def refuse():
-            observation.check_open({"observed_at": 100}, {"approved_at": 101, "expires_at": 120},
+            observation.check_open({"observed_at": 100}, {"approved_at": 101, "expiration_policy": "until_single_attempt_or_operator_cancel"},
                                    (110, 10), 20, (120, 20))
         self.io.before_open = refuse
         result = observation.observe(self.io, lambda: 0.0, lambda raw: {})
@@ -284,7 +284,7 @@ class PhysicalGateTests(unittest.TestCase):
             "stable_request_sha256": "b" * 64, "preflight_sha256": "c" * 64,
             "attempt_id": self.preflight["attempt_id"], "approved_by": "Deb", "attempts": 1,
             "approval_reference": observation.APPROVAL_REFERENCE_PREFIX + "actual-approval",
-            "approved_at": 101, "expires_at": 120,
+            "approved_at": 101, "expiration_policy": "until_single_attempt_or_operator_cancel",
             "accept_candidate_uncertainty": True, "accept_reset_uncertainty": True,
         }
 
@@ -322,7 +322,7 @@ class PhysicalGateTests(unittest.TestCase):
             with self.subTest(digest=value), self.assertRaisesRegex(RuntimeError, "prior_identity_digest_required"):
                 observation.validate_preflight(self.preflight | {"device_identity_record_sha256": value}, 100)
 
-    def test_stale_future_and_actual_device_changes_refuse(self):
+    def test_invalid_future_and_actual_device_changes_refuse(self):
         for timestamp in (-21, 101, True, float("nan"), float("inf"), "100"):
             with self.subTest(timestamp=timestamp), self.assertRaisesRegex(RuntimeError, "stale_preflight"):
                 observation.validate_preflight(self.preflight | {"observed_at": timestamp}, 100)
@@ -351,7 +351,8 @@ class PhysicalGateTests(unittest.TestCase):
         for change in ({"stable_request_sha256": "d" * 64}, {"preflight_sha256": "e" * 64},
                        {"attempt_id": "other"}, {"attempts": 2}, {"attempts": True},
                        {"approval_reference": ""}, {"accept_reset_uncertainty": False},
-                       {"approved_at": True}, {"approved_at": 120}, {"expires_at": 222}, {"extra": True}):
+                       {"approved_at": True}, {"approved_at": 0}, {"expires_at": 222},
+                       {"expiration_policy": "other"}, {"extra": True}):
             with self.subTest(change=change), self.assertRaisesRegex(RuntimeError, "physical_authority_required"):
                 validate(self.authority | change, lambda: self.fail("invalid record reached verifier"))
         for invalid in (False, 1, None):
@@ -412,28 +413,58 @@ class PhysicalGateTests(unittest.TestCase):
             observation.validate_prior_identity(self.identity, self.preflight,
                                                 self.request | {"host": "other"}, "a" * 64)
 
-    def test_expiry_after_pins_and_early_cutoff(self):
-        authority = {"approved_at": 101, "expires_at": 120}
-        self.assertEqual(observation.open_cutoff(self.preflight, authority, (102, 2), (110, 10)), 20)
-        with self.assertRaisesRegex(RuntimeError, "preflight_or_approval_expired"):
-            observation.open_cutoff(self.preflight, authority, (102, 2), (120, 20))
+    def test_local_open_budget_after_pins_and_early_cutoff(self):
+        authority = {"approved_at": 101, "expiration_policy": "until_single_attempt_or_operator_cancel"}
+        self.assertEqual(observation.open_cutoff(self.preflight, authority, (102, 2), (110, 10)), 22.0)
+        with self.assertRaisesRegex(RuntimeError, "local_open_budget_exhausted"):
+            observation.open_cutoff(self.preflight, authority, (102, 2), (122, 22))
         with self.assertRaisesRegex(RuntimeError, "monotonic_open_cutoff"):
             observation.check_open(self.preflight, authority, (110, 10), 19.5, (119.5, 19.5))
 
     def test_sleep_jumps_and_rollback_are_rejected(self):
-        authority = {"approved_at": 101, "expires_at": 120}
+        authority = {"approved_at": 101, "expiration_policy": "until_single_attempt_or_operator_cancel"}
         for sample in ((119, 10), (111, 15), (109, 11), (110, 9), (121, 11)):
             with self.subTest(sample=sample), self.assertRaisesRegex(RuntimeError, "clock_discontinuity"):
                 observation.check_open(self.preflight, authority, (110, 10), 20, sample)
 
     def test_invalid_clocks_and_timestamps_are_rejected(self):
-        authority = {"approved_at": 101, "expires_at": 120}
+        authority = {"approved_at": 101, "expiration_policy": "until_single_attempt_or_operator_cancel"}
         for sample in ((True, 10), (110, float("nan")), (float("inf"), 10), (110, -1)):
             with self.subTest(sample=sample), self.assertRaisesRegex(RuntimeError, "invalid_clock_sample"):
                 observation.remaining(self.preflight, authority, sample)
         for timestamp in (True, float("nan"), float("inf"), "120"):
             with self.subTest(timestamp=timestamp), self.assertRaisesRegex(RuntimeError, "invalid_gate_timestamp"):
-                observation.remaining(self.preflight, authority | {"expires_at": timestamp}, (110, 10))
+                observation.remaining(self.preflight, authority | {"approved_at": timestamp}, (110, 10))
+
+    def test_long_cold_preparation_has_no_expiry(self):
+        observation.validate_preflight(self.preflight, 1000000)
+        observation.validate_authority(self.authority, "b" * 64, "c" * 64,
+                                       self.preflight["attempt_id"], lambda: True)
+        self.assertEqual(observation.remaining(self.preflight, self.authority,
+                                               (1000000, 500)), 20.0)
+
+    def test_legacy_expiring_authority_is_rejected_before_verifier(self):
+        legacy = dict(self.authority)
+        legacy.pop("expiration_policy")
+        legacy["expires_at"] = 120
+        with self.assertRaisesRegex(RuntimeError, "physical_authority_required"):
+            observation.validate_authority(legacy, "b" * 64, "c" * 64,
+                self.preflight["attempt_id"], lambda: self.fail("legacy reached verifier"))
+
+    def test_local_open_cutoff_does_not_slide_forward(self):
+        a = self.authority
+        early = observation.open_cutoff(self.preflight, a, (1000000, 500), (1000001, 501))
+        late = observation.open_cutoff(self.preflight, a, (1000000, 500), (1000019, 519))
+        self.assertEqual(early, 520.0)
+        self.assertEqual(late, early)
+        with self.assertRaisesRegex(RuntimeError, "monotonic_open_cutoff"):
+            observation.check_open(self.preflight, a, (1000019, 519), late, (1000020, 520))
+
+    def test_untimed_approval_still_rejects_future_and_changed_policy(self):
+        for a, sample in ((self.authority | {"approved_at": 111}, (110, 10)),
+                          (self.authority | {"expiration_policy": "other"}, (110, 10))):
+            with self.subTest(authority=a), self.assertRaisesRegex(RuntimeError, "invalid_gate_timestamp"):
+                observation.remaining(self.preflight, a, sample)
 
     def test_reservation_failures_prevent_metadata_work(self):
         steps = []

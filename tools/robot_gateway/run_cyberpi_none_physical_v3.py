@@ -16,7 +16,7 @@ ROOT = Path("/Users/debb/dev/soga-clean")
 EVIDENCE_ROOT = Path("/Users/debb/dev/research-evidence/soga/evidence")
 HERE = Path(__file__).absolute()
 MANIFEST = HERE.with_name("cyberpi-none-v3-runtime-manifest.json")
-MANIFEST_SHA = "8fa7a8e3e2e36129237227a8309ee7a042adff0dd15219507fefcab6e6c47c8a"
+MANIFEST_SHA = "bc57bab7698b44c3a25ecb8ce51ba90511618dcd845dc9fe54f832a0ff57f2c7"
 PROBE = ROOT / "robot_gateway/cyberpi_none_observation_v3.py"
 PROTOCOL = ROOT / "robot_gateway/cyberpi_f3f4_protocol.py"
 
@@ -306,7 +306,7 @@ def main():
         "stable_request_sha256": request_hash, "preflight_sha256": preflight_hash,
         "attempt_id": request["attempt_id"], "authority_sha256": sha(authority_bytes),
         "approval_reference": authority["approval_reference"], "approved_at": authority["approved_at"],
-        "expires_at": authority["expires_at"], "observed_at": preflight["observed_at"],
+        "expiration_policy": authority["expiration_policy"], "observed_at": preflight["observed_at"],
         "parent_entry_sample": initial, "operator_postflight": "pending",
     }
     for sig in old_handlers:
