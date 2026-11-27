@@ -173,15 +173,16 @@
     "/Users/debb/dev/soga-clean/tools/robot_gateway/run_operator_runtime_synthetic.py": "cde9a0035b4cc0508e86a9008994d8880369ae2bc5f9c021eee411cf31b9232b",
     "/Users/debb/dev/soga-clean/tools/robot_gateway/run_static_and_synthetic_tests.py": "a5e17e25d61dfb089ccdd8447b73337dcc60a7c7eff5c5f211a8990b2c46063e"
   },
-  "repository_basis": "51d19d07915937160747b9177d228de1f1429e08",
+  "repository_basis": "eb7b83ee0acb5a352f2a817fa5cb33772478d26a",
   "schema": "cyberpi-none-runtime-v3",
   "sources": {
-    "robot_gateway/CYBERPI_NONE_OBSERVATION_V3.md": "434df792cd6e80394e5c8672475f5a160cb0b2943940c2db7d1104ac53889b5c",
+    "robot_gateway/CYBERPI_NONE_OBSERVATION_V3.md": "c4cfd7a763232e9e5e9096448c64e67cecb84c8a8afcce92a1109b5f6124147e",
     "robot_gateway/cyberpi_f3f4_protocol.py": "57189ba2841802f6ca507c14d82bf96e2965268c41e7cb36ecc380c31599d805",
-    "robot_gateway/cyberpi_none_observation_v3.py": "f145203e2c06350f334d43304b983262df33172a1883e522a295a524f0e8fa1c",
-    "tests/test_cyberpi_none_observation_v3.py": "ea137b0d274e31b4dd52704d6a7b6f1327fff863f04f68367961a9595e7fec36"
+    "robot_gateway/cyberpi_none_observation_v3.py": "a296f8f39b83ea14dc9b1c5c6cf383146a645b56563ecaf55c35ccc358cfe289",
+    "tests/test_cyberpi_none_observation_v3.py": "48dcbdf77557acef07cb3c72529fd6d91562b5ee2f206ea4ceeba66fe5bb3d56",
+    "tools/robot_gateway/cyberpi_worker_bootstrap_regression_v3.py": "c8b140fc1c694c6bc9e0b5af29d34fddbb94f2f4edaa9ddb04f1a8bb14350370"
   },
-  "test_count": 40,
+  "test_count": 44,
   "tests": [
     [
       "none_observation_tests",

@@ -23,7 +23,7 @@ from typing import Protocol, runtime_checkable
 ROOT = Path("/Users/debb/dev/soga-clean")
 HERE = Path(__file__).absolute()
 MANIFEST = HERE.with_name("cyberpi-none-v3-runtime-manifest.json")
-MANIFEST_SHA = "bc57bab7698b44c3a25ecb8ce51ba90511618dcd845dc9fe54f832a0ff57f2c7"
+MANIFEST_SHA = "caed8211decb63a717b25a45f3d97f24a003ebe7afb357ef6f8298826c4aba07"
 EVIDENCE_ROOT = Path("/Users/debb/dev/research-evidence/soga/evidence")
 EXCLUDED = ["?? knowledge/proposals/PI_ROUTINE_TOOL_APPROVAL_DELEGATION_PROPOSAL_2026-09-08.md"]
 DENY_PROCESS = {"subprocess.Popen", "os.system", "os.fork", "os.forkpty", "os.exec",
@@ -147,6 +147,11 @@ def snapshot(request, manifest):
         raise RuntimeError("interpreter_not_pinned")
     if sha(read_regular(HERE)) != request["controller_sha256"]:
         raise RuntimeError("controller_hash_mismatch")
+    physical = ROOT / "tools/robot_gateway/run_cyberpi_none_physical_v3.py"
+    physical_data = read_regular(physical)
+    if sha(physical_data) != request["physical_controller_sha256"]:
+        raise RuntimeError("physical_controller_hash_mismatch")
+    hashes[str(physical)] = sha(physical_data)
     return {"head": request["head"], "status": EXCLUDED, "hashes": hashes}, sources
 
 
@@ -195,7 +200,7 @@ def main():
     request_path = Path(sys.argv[1])
     request_bytes = read_regular(request_path)
     request = json.loads(request_bytes, object_pairs_hook=unique)
-    if set(request) != {"head", "status", "controller_sha256", "manifest_sha256", "runtime", "command", "evidence"}:
+    if set(request) != {"head", "status", "controller_sha256", "manifest_sha256", "runtime", "command", "evidence", "physical_controller_sha256"}:
         raise RuntimeError("request_schema")
     interpreter = str(Path(sys.executable).resolve())
     if request["command"] != [interpreter, "-I", "-B", "-S", str(HERE), str(request_path)] or request["manifest_sha256"] != MANIFEST_SHA:
@@ -211,6 +216,12 @@ def main():
                  "exec(compile(" + repr(source) + "," + repr(str(HERE)) + ",'exec'),namespace)\n"
                  "raise SystemExit(namespace['child'](" + repr(sources) + "," + repr(manifest) + "))\n")
     evidence.mkdir(mode=0o700)
+    boundary = {"__name__": "_offline_boundary"}
+    boundary_path = "tools/robot_gateway/cyberpi_worker_bootstrap_regression_v3.py"
+    exec(compile(sources[boundary_path], str(ROOT / boundary_path), "exec"), boundary)
+    physical_source = read_regular(ROOT / "tools/robot_gateway/run_cyberpi_none_physical_v3.py")
+    boundary["verify_boundary"](interpreter, physical_source,
+        request["physical_controller_sha256"], manifest, request["runtime"], evidence, ROOT)
     output, code, error = capture([interpreter, "-I", "-B", "-S", "-c", bootstrap],
                                   manifest["timeout_seconds"], manifest["max_output"])
     after = None

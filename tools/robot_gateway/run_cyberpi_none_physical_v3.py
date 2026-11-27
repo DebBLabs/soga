@@ -16,7 +16,7 @@ ROOT = Path("/Users/debb/dev/soga-clean")
 EVIDENCE_ROOT = Path("/Users/debb/dev/research-evidence/soga/evidence")
 HERE = Path(__file__).absolute()
 MANIFEST = HERE.with_name("cyberpi-none-v3-runtime-manifest.json")
-MANIFEST_SHA = "bc57bab7698b44c3a25ecb8ce51ba90511618dcd845dc9fe54f832a0ff57f2c7"
+MANIFEST_SHA = "caed8211decb63a717b25a45f3d97f24a003ebe7afb357ef6f8298826c4aba07"
 PROBE = ROOT / "robot_gateway/cyberpi_none_observation_v3.py"
 PROTOCOL = ROOT / "robot_gateway/cyberpi_f3f4_protocol.py"
 
@@ -107,8 +107,9 @@ def clock_sample():
 
 
 def inventory_check(runtime, probe):
-    paths = (str(Path(filename).resolve()) for module in tuple(sys.modules.values())
-             if (filename := getattr(module, "__file__", None)) and filename != str(HERE))
+    paths = probe.runtime_inventory_paths(
+        tuple(sys.modules.values()), sys.modules.get("__main__"), list(sys.argv),
+        str(HERE), lambda filename: str(Path(filename).resolve()))
     probe.check_inventory(paths, runtime)
 
 
@@ -119,7 +120,8 @@ def device_metadata(path):
             "rdev": metadata.st_rdev}
 
 
-def worker(runtime, preflight, authority, parent_sample, cutoff, manifest):
+def worker(runtime, preflight, authority, parent_wall, cutoff, manifest):
+    worker_initial = clock_sample()
     def interrupted(signum, frame):
         raise probe.ObservationAbort(signal.Signals(signum).name)
 
@@ -132,7 +134,7 @@ def worker(runtime, preflight, authority, parent_sample, cutoff, manifest):
     probe.validate_preflight(preflight, time.time(), device_metadata(device))
 
     def before_open():
-        probe.check_open(preflight, authority, parent_sample, cutoff, clock_sample())
+        probe.check_open(preflight, authority, parent_wall, cutoff, worker_initial, clock_sample())
 
     io = probe.SerialIO(str(device), preflight["device_rdev"],
                         os_api=os, termios_api=termios, selectors_api=selectors, stat_api=stat,
@@ -321,7 +323,7 @@ def main():
         bootstrap = ("namespace={'__name__':'_physical_worker','__file__':" + repr(str(HERE)) + "}\n"
                      "exec(compile(" + repr(source) + "," + repr(str(HERE)) + ",'exec'),namespace)\n"
                      "namespace['worker'](" + repr(tuple(request["runtime"])) + "," + repr(preflight)
-                     + "," + repr(authority) + "," + repr(final) + "," + repr(cutoff) + ","
+                     + "," + repr(authority) + "," + repr(final[0]) + "," + repr(cutoff) + ","
                      + repr(manifest) + ")\n")
         with tempfile.TemporaryFile(dir=evidence) as stream:
             stream.write(bootstrap.encode())
@@ -347,7 +349,8 @@ def main():
                     stream.write(output)
                 result = {"before": before, "after": after, "code": code, "error": error,
                           "reservation": reservation, "preflight": preflight,
-                          "parent_final_sample": final, "monotonic_open_cutoff": cutoff,
+                          "parent_final_sample": final, "open_wall_deadline": cutoff,
+                          "bootstrap_sha256": sha(bootstrap.encode()),
                           "operator_postflight": "pending", "parent_signal": policy.signum,
                           "worker_killed": killed, "raw_lost_if_worker_killed": killed,
                           "worker_report_valid": report is not None,

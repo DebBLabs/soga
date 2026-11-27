@@ -15,3 +15,24 @@ Physical stop remains shield OFF FIRST, then Mac-end USB unplug SECOND, both com
 No retries, second signature, second open or partial-write completion. Save partial evidence and operator postflight separately. Silence is inconclusive; response is not gateway/mission/neutral/completion proof.
 
 DRAFT LIMITATIONS: no source has been imported, compiled, linted, tested or executed. No new review queue is opened. Previous offline evidence applies to its original bytes only. The manifest pins the revised 40-case synthetic suite. These are prepared tests, not passing evidence; no test has run. The four added cases cover long cold waiting, legacy authority rejection, a non-sliding local open deadline and invalid chronology/policy. Release requires coherent repository/protected pins, a new exact request/spec, signer build and in-place installation, continuity check of existing key, and separate execution approval. Draft placeholders deliberately prevent use as an execution package.
+
+## Worker startup repair draft — November 27
+
+The runtime boundary exempts only the genuine sys.modules main object with exact
+stdin label and argv mode, once. All other pseudo labels refuse before resolution;
+real file pins and the strict inventory checker remain mandatory.
+
+The parent exports a conservative wall deadline no later than parent entry+20s,
+using the larger local wall/monotonic elapsed time. No parent monotonic origin is
+sent to the worker. Worker-local entry and open samples enforce continuity and
+both a wall deadline and a local monotonic budget. Spawn/startup delay consumes
+the budget. Existing protocol/capture bounds and operator65s stop are unchanged.
+
+The synthetic parent adds seven separately fenced real-interpreter boundary cases
+(stdin positive, unknown real runtime, spoofed main, non-main stdin, alternate
+pseudo, non-stdin mode, duplicate main) before its unchanged audit-hooked pure
+suite. No worker or SerialIO is called by those boundary cases; device metadata,
+opens, termios, network, mutations and descendant processes are fenced. The
+separate physical_controller_sha256 request pin avoids a manifest/controller hash
+cycle. Evidence includes boundary reports and exact bootstrap hashes. Drafts have
+not been imported, compiled, linted, tested, committed or executed.

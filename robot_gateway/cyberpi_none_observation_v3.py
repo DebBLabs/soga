@@ -371,22 +371,68 @@ def remaining(preflight, authority, sample, previous=None):
 
 
 def open_cutoff(preflight, authority, initial, final):
+    """Parent-local calculation; export a wall deadline, never a mono origin."""
     remaining(preflight, authority, initial)
     remaining(preflight, authority, final, initial)
-    cutoff = initial[1] + 20.0
-    if final[1] >= cutoff:
+    elapsed = max(final[0] - initial[0], final[1] - initial[1])
+    budget = 20.0 - elapsed
+    if budget <= 0:
         raise RuntimeError("local_open_budget_exhausted")
-    return cutoff
+    return min(initial[0] + 20.0, final[0] + budget)
 
 
-def check_open(preflight, authority, parent_sample, cutoff, sample):
-    remaining(preflight, authority, sample, parent_sample)
-    if sample[1] >= cutoff:
+def check_open(preflight, authority, parent_wall, wall_deadline, worker_initial, sample):
+    """No monotonic comparison or addition across process boundaries."""
+    initial_wall, initial_mono = checked_sample(worker_initial)
+    wall, mono = checked_sample(sample)
+    if (type(parent_wall) not in (int, float) or not math.isfinite(parent_wall)
+            or parent_wall <= 0 or type(wall_deadline) not in (int, float)
+            or not math.isfinite(wall_deadline) or wall_deadline <= parent_wall
+            or wall_deadline > parent_wall + 20.0):
+        raise RuntimeError("invalid_open_deadline")
+    if initial_wall < parent_wall:
+        raise RuntimeError("clock_discontinuity")
+    remaining(preflight, authority, worker_initial)
+    remaining(preflight, authority, sample, worker_initial)
+    if (initial_wall >= wall_deadline or wall >= wall_deadline
+            or mono - initial_mono >= wall_deadline - initial_wall):
         raise RuntimeError("monotonic_open_cutoff")
 
 
+def runtime_inventory_paths(modules, main_module, argv, controller_file, resolve_path):
+    """Only the actual stdin __main__ object has no filesystem source to pin."""
+    if type(controller_file) is not str or not controller_file.startswith("/"):
+        raise RuntimeError("controller_path_required")
+    paths, stdin_seen = [], False
+    for module in tuple(modules):
+        filename = getattr(module, "__file__", None)
+        if filename is None or filename == "":
+            continue
+        if type(filename) is not str:
+            raise RuntimeError("unlisted_loaded_runtime:" + str(filename))
+        if "<" in filename or ">" in filename:
+            if (module is main_module and main_module is not None
+                    and filename == "<stdin>" and argv == ["-"] and not stdin_seen):
+                stdin_seen = True
+                continue
+            raise RuntimeError("pseudo_runtime_label:" + filename)
+        if filename == controller_file:
+            continue  # Independently source-hash-verified controller.
+        resolved = resolve_path(filename)
+        if type(resolved) is not str or not resolved.startswith("/"):
+            raise RuntimeError("unlisted_loaded_runtime:" + str(filename))
+        paths.append(resolved)
+    return tuple(paths)
+
+
 def check_inventory(paths, runtime):
+    # No pseudo-label exception here: exemption occurs once at the boundary.
+    for path in runtime:
+        if type(path) is not str or "<" in path or ">" in path:
+            raise RuntimeError("pseudo_label_in_runtime_pins")
     for path in paths:
+        if type(path) is not str or "<" in path or ">" in path:
+            raise RuntimeError("pseudo_runtime_label:" + str(path))
         if path not in runtime:
             raise RuntimeError("unlisted_loaded_runtime:" + path)
 
