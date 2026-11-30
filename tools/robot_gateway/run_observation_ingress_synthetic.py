@@ -405,7 +405,7 @@ def main():
         error = (error or "") + ":" + str(failure)
     with (evidence / "child.log").open("xb") as stream:
         stream.write(output)
-    with (evidence / "result.json").open("x") as stream:
+    with (evidence / "result.json").open("x", encoding="utf-8") as stream:
         json.dump({"before": before, "after": after, "code": code, "error": error,
                    "command": request["command"], "request_sha256": sha(request_bytes),
                    "bootstrap_sha256": sha(bootstrap.encode()),
