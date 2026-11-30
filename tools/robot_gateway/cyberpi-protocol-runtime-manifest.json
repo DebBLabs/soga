@@ -63,12 +63,12 @@
     "tests/test_robot_gateway_misty_phase.py": "06aadc95bfd035ddb04a94e3d178af3f902a73e3f273f7d223ee32a871fa6c75",
     "tools/robot_gateway/misty-phase-runtime-manifest.json": "27c0758984fa0653652d52cd8d47c45276fe357a6888f0f9b232c5037bd45aa6",
     "tools/robot_gateway/run_static_and_synthetic_tests.py": "a5e17e25d61dfb089ccdd8447b73337dcc60a7c7eff5c5f211a8990b2c46063e",
-    "robot_gateway/STOP_ONLY_VERIFICATION.md": "695f93304773df7b07f7cd525d54423eac9f60170c430ff5a3f9c40b54c8857a",
+    "robot_gateway/STOP_ONLY_VERIFICATION.md": "60279b826cde0db9bfc5ce883a4b09fc3f36c670b6c64ef047e892550f4b4cad",
     "robot_gateway/misty_stop_probe.py": "238acf403a0b7cf1f4b11ba8dd98edcd0675df5acbaed7e06b29db2b2e4cc614",
-    "tests/test_robot_gateway_misty_stop_only_probe.py": "19f7d4a6b1683e49c0fd82b05ad304576a75cd0d651a9d9f9e086fa67959633f",
-    "tools/robot_gateway/misty-stop-only-runtime-manifest.json": "74160fb2b0a40191b730b2043d86bc9a8e3dd30b2b14909aa41dd98f57c1152d",
-    "tools/robot_gateway/run_misty_stop_only_probe.py": "78b01796554a0f111a4cb8b3c456cbb294e2a79170f3b101d4a59ed32e3734e2",
-    "tools/robot_gateway/run_misty_stop_only_synthetic_tests.py": "48228819535edc952fa4baf5a6e85d767cac9739f96c2a0f2013315b333f3324"
+    "tests/test_robot_gateway_misty_stop_only_probe.py": "f11761c4280ba41c8a3afa818da1cded379d1af3d541b3205dabe62dce1d8ae7",
+    "tools/robot_gateway/misty-stop-only-runtime-manifest.json": "d5f04a2a68307675ac9e23b6c4489cc01e7b2f667bc65e5924a1afe6b3b75c27",
+    "tools/robot_gateway/run_misty_stop_only_probe.py": "0d5efb9fd66f6032d55ccd5473ee6ebf6a05e5d1a5600443c01b714bacd295e1",
+    "tools/robot_gateway/run_misty_stop_only_synthetic_tests.py": "7c4590422ad872a907d725315cd5ea72ac32058c6cbcf79f25d155320dcf1058"
   },
   "presentation": {
     ".gitignore": "9db41820090214cd11b0682d9e420709288fa5e1de26dcb1fb452470c7c2ed81",

@@ -16,7 +16,7 @@ ROOT = Path("/Users/debb/dev/soga-clean")
 EVIDENCE_ROOT = Path("/Users/debb/dev/research-evidence/soga/evidence")
 HERE = Path(__file__).absolute()
 MANIFEST = HERE.with_name("cyberpi-none-v3-runtime-manifest.json")
-MANIFEST_SHA = "2ac03c1b3802b2cb3b5036793e5702938c28d7b52e0862916a431924324fc933"
+MANIFEST_SHA = "0e6f0d7bda8b0ea2d1176ea1f5e101f2d073de35e782c2b654b39c8bc739fc86"
 PROBE = ROOT / "robot_gateway/cyberpi_none_observation_v3.py"
 PROTOCOL = ROOT / "robot_gateway/cyberpi_f3f4_protocol.py"
 

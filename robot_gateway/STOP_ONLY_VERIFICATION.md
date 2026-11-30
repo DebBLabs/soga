@@ -75,7 +75,8 @@ The synthetic evidence and its acceptance report remain external under
 No synthetic report is added beneath `knowledge/` during that interval. The
 six package paths plus `knowledge/strategy/DECISION_LOG.md` and
 `knowledge/working/CURRENT_STATE.md` are permitted from the package basis
-through physical execution. The only additional paths permitted are:
+through physical execution. The only additional paths permitted are listed
+below and in the offline observation-ingress coexistence section:
 
 - `robot_gateway/CYBERPI_NONE_OBSERVATION_V3.md`
 - `robot_gateway/cyberpi_none_observation_v3.py`
@@ -112,6 +113,29 @@ Each additional path must appear as an addition in the cumulative diff
 relative to the pinned basis. Both controllers disable rename detection.
 The exact status, protected hashes, and physical request HEAD checks still
 apply. The presentation repository remains frozen at its pinned basis.
+
+## Offline observation-ingress coexistence
+
+The exact additional paths below may coexist only as additions in the cumulative
+diff from the pinned repository basis, under the same addition-only checks in
+both Misty controllers:
+
+- `robot_gateway/observation_ingress.py`
+- `tests/test_robot_gateway_observation_ingress.py`
+- `robot_gateway/OBSERVATION_INGRESS.md`
+- `tools/robot_gateway/observation-ingress-runtime-manifest.json`
+- `tools/robot_gateway/run_observation_ingress_synthetic.py`
+
+These files are a synthetic-only ingress package. Their presence grants no
+execution or physical authority, enables no listener, and does not enable
+physical-mode switching or any robot transport. The external Misty setup
+request and metadata helper are not repository additions allowed by this rule.
+Misty's exact stop-only request, network restrictions, protected hashes,
+repository status and execution-HEAD checks remain unchanged. Any changed
+manifest/controller pins and prospective physical request require reconciliation
+and review before execution; an earlier HEAD-bound physical request cannot be
+reused after an integration commit. Synthetic execution likewise requires its
+own reviewed exact request and separate PI approval.
 
 Representative shapes (placeholder hashes/times are not authority):
 

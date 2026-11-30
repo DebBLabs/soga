@@ -13,7 +13,7 @@
   "target_port": 80,
   "local_source_host": "192.168.8.247",
   "request_sha256": "863897eae5c306229ffaed3ebfd943fe1c99a03a8753ef8922df174c2d8f13ab",
-  "synthetic_evidence_directory": "/Users/debb/dev/research-evidence/soga/evidence/iiw-misty-stop-only-synthetic-v1",
+  "synthetic_evidence_directory": "/Users/debb/dev/research-evidence/soga/evidence/iiw-misty-stop-only-synthetic-ingress-coexistence-2026-11-30-r1",
   "physical_evidence_directory": "/Users/debb/dev/research-evidence/soga/evidence/iiw-misty-stop-only-physical-v1",
   "physical_request_path": "/Users/debb/dev/research-evidence/soga/requests/IIW_MISTY_STOP_ONLY_PHYSICAL_EXECUTION_REQUEST.md",
   "physical_authority_path": "/Users/debb/dev/research-evidence/soga/authorizations/IIW_MISTY_STOP_ONLY_PHYSICAL_EXECUTION_AUTHORITY.md",
@@ -22,8 +22,8 @@
   "physical_preflight_max_age_seconds": 300,
   "source_sha256": {
     "robot_gateway/misty_stop_probe.py": "238acf403a0b7cf1f4b11ba8dd98edcd0675df5acbaed7e06b29db2b2e4cc614",
-    "tests/test_robot_gateway_misty_stop_only_probe.py": "19f7d4a6b1683e49c0fd82b05ad304576a75cd0d651a9d9f9e086fa67959633f",
-    "robot_gateway/STOP_ONLY_VERIFICATION.md": "695f93304773df7b07f7cd525d54423eac9f60170c430ff5a3f9c40b54c8857a"
+    "tests/test_robot_gateway_misty_stop_only_probe.py": "f11761c4280ba41c8a3afa818da1cded379d1af3d541b3205dabe62dce1d8ae7",
+    "robot_gateway/STOP_ONLY_VERIFICATION.md": "60279b826cde0db9bfc5ce883a4b09fc3f36c670b6c64ef047e892550f4b4cad"
   },
   "accepted_gateway_sha256": {
     "robot_gateway/README.md": "05f5c4bbb28adaa3de83f02fa9d05ca3b32f755d9bf1db521d98c48c742bc362",

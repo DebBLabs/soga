@@ -642,6 +642,32 @@ class MistyStopProbeTests(unittest.TestCase):
                 with self.subTest(controller=controller, case=case), self.assertRaisesRegex(RuntimeError, "^repository_basis_mismatch$"):
                     observer(changed=changed, additions=additions)
 
+        ingress_paths = {
+            "robot_gateway/observation_ingress.py",
+            "tests/test_robot_gateway_observation_ingress.py",
+            "robot_gateway/OBSERVATION_INGRESS.md",
+            "tools/robot_gateway/observation-ingress-runtime-manifest.json",
+            "tools/robot_gateway/run_observation_ingress_synthetic.py",
+        }
+        self.assertTrue(ingress_paths.issubset(cyberpi))
+        for controller, observer in (("physical", observe), ("synthetic", observe_synthetic)):
+            with self.subTest(controller=controller, case="exact_ingress_package_additions"):
+                self.assertEqual(set(observer(changed=base | ingress_paths, additions=ingress_paths)["changed_paths"]), base | ingress_paths)
+            for path in sorted(ingress_paths):
+                sibling = path.replace("observation_ingress", "observation_ingress_extra").replace("observation-ingress", "observation-ingress-extra").replace("OBSERVATION_INGRESS", "OBSERVATION_INGRESS_EXTRA")
+                with self.subTest(controller=controller, path=path, case="exact_ingress_addition"):
+                    self.assertEqual(set(observer(changed=base | {path}, additions={path})["changed_paths"]), base | {path})
+                for case, changed, additions in (
+                    ("ingress_modification", base | {path}, set()),
+                    ("renamed_to_ingress", base | {path, path + ".previous"}, {path}),
+                    ("renamed_from_ingress", base | {path, path + ".renamed"}, {path + ".renamed"}),
+                    ("ingress_lookalike", base | {path + ".bak"}, {path + ".bak"}),
+                    ("ingress_unlisted_sibling", base | {sibling}, {sibling}),
+                    ("ingress_plus_arbitrary_addition", base | {path, "robot_gateway/unlisted_ingress.py"}, {path, "robot_gateway/unlisted_ingress.py"}),
+                ):
+                    with self.subTest(controller=controller, path=path, case=case), self.assertRaisesRegex(RuntimeError, "^repository_basis_mismatch$"):
+                        observer(changed=changed, additions=additions)
+
     def test_50_manifest_verification_returns_all_observed_maps(self):
         manifest = json.loads((ROOT / "tools/robot_gateway/misty-stop-only-runtime-manifest.json").read_text(encoding="utf-8"))
         expected_by_path = {}

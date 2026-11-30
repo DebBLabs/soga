@@ -25,7 +25,7 @@ from typing import Protocol, runtime_checkable
 ROOT = Path("/Users/debb/dev/soga-clean")
 HERE = Path(__file__).absolute()
 MANIFEST = HERE.with_name("operator-runtime-manifest.json")
-MANIFEST_SHA = "56daa2839123e13b06a8e6c56ed88083a67ee856ae87b6a76ba17f036666de43"
+MANIFEST_SHA = "c0d8817902acbce576256262d8828fe5eacfca01cb5d0c7fd768b4ba5b0826b1"
 EVIDENCE_ROOT = Path("/Users/debb/dev/research-evidence/soga/evidence")
 EXCLUDED = ["?? knowledge/proposals/PI_ROUTINE_TOOL_APPROVAL_DELEGATION_PROPOSAL_2026-09-08.md"]
 DENY_PROCESS = {"subprocess.Popen", "os.system", "os.fork", "os.forkpty", "os.exec",
