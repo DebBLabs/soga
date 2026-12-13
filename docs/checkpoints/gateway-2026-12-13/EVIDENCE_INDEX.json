@@ -1,0 +1,176 @@
+{
+  "schema": "gateway-accomplishment-accounting-v1",
+  "created_utc": "2026-12-12T16:18:25.434362+00:00",
+  "repo_head_checked": "61f2e8642e461814c49848e5d1dd90a1d255b940",
+  "scope": "Milestone index of private-workspace evidence; raw evidence/key/approval/database content is not included publicly.",
+  "suites": [
+    {
+      "component": "Gateway facade / coordinator",
+      "reported_passed_controls": 43,
+      "reviews": "525/526",
+      "evidence": {
+        "path": "gateway-offline-tests-2026-12-03/EVIDENCE_REVIEW_CLOSEOUT_525_526_FINAL.json",
+        "bytes": 4027,
+        "sha256": "0334f1a9898ecb796516f2e3b2a7e5f5bdd7a996bfd6c8bf4578d8d73f73980b"
+      }
+    },
+    {
+      "component": "Durable ledger bridge",
+      "reported_passed_controls": 32,
+      "reviews": "545/546",
+      "evidence": {
+        "path": "durable-bridge-offline-2026-12-06/EVIDENCE_REVIEW_CLOSEOUT_545_546.json",
+        "bytes": 3577,
+        "sha256": "e26fd6cf6da20efe0ae3d9bf6d0e1534103dc45c4deb52e4246d97b355c9e59b"
+      }
+    },
+    {
+      "component": "Outcome journal and recovery",
+      "reported_passed_controls": 35,
+      "reviews": "563/564",
+      "evidence": {
+        "path": "outcome-journal-offline-2026-12-07/EVIDENCE_REVIEW_CLOSEOUT_563_564.json",
+        "bytes": 4373,
+        "sha256": "e19bdadf1943606d9c88401d935ae57614463fa0a5a31603d58ea61323d6737c"
+      }
+    },
+    {
+      "component": "Outcome fixture integration",
+      "reported_passed_controls": 45,
+      "reviews": "581/582",
+      "evidence": {
+        "path": "outcome-fixture-offline-2026-12-07/EVIDENCE_REVIEW_CLOSEOUT_581_582.json",
+        "bytes": 5015,
+        "sha256": "d98a1d7d42350e253e1d2d9f787aa423561d4fc2927c55e6b968f61c9735bd4d"
+      }
+    },
+    {
+      "component": "Stored-record consistency",
+      "reported_passed_controls": 29,
+      "reviews": "599/600",
+      "evidence": {
+        "path": "stored-record-offline-2026-12-07/EVIDENCE_REVIEW_CLOSEOUT_599_600.json",
+        "bytes": 4814,
+        "sha256": "0a6422a5d1935a5a34659bea931771af15b5ab5ac16a03a0fcc0c80d6c96bd5c"
+      }
+    },
+    {
+      "component": "Checked local admission/consume",
+      "reported_passed_controls": 46,
+      "reviews": "613/614",
+      "evidence": {
+        "path": "checked-admission-offline-2026-12-07/EVIDENCE_REVIEW_CLOSEOUT_613_614.json",
+        "bytes": 3680,
+        "sha256": "a75ac3d733a47657e531cc3ff5e7a21a4fe4c56438c116b458633ae443d47bd5"
+      }
+    },
+    {
+      "component": "Observer",
+      "reported_passed_controls": 26,
+      "reviews": "665/666",
+      "evidence": {
+        "path": "observer-offline-2026-12-08/EVIDENCE_REVIEW_CLOSEOUT_665_666.json",
+        "bytes": 3190,
+        "sha256": "be58ffcb710fdbd8d4e5155fb49f4b482b399f706e2196fbf2a0dc61f646e9b4"
+      }
+    },
+    {
+      "component": "Observer/gateway fixture integration",
+      "reported_passed_controls": 16,
+      "reviews": "677/678",
+      "evidence": {
+        "path": "observer-gateway-integration-offline-2026-12-09/EVIDENCE_REVIEW_CLOSEOUT_677_678.json",
+        "bytes": 3664,
+        "sha256": "f98166c4acde22e80d57713580ba5fce0e1ba5c5d8bd47ab85773992dbc7fba5"
+      }
+    },
+    {
+      "component": "Request boundary",
+      "reported_passed_controls": 24,
+      "reviews": "703/704",
+      "evidence": {
+        "path": "request-boundary-offline-2026-12-09/EVIDENCE_REVIEW_CLOSEOUT_703_704.json",
+        "bytes": 4158,
+        "sha256": "4618f1b84e498364d84786b68fa4c5791aa8f4e30c69719d18a58bf9a030929e"
+      }
+    },
+    {
+      "component": "Misty identity",
+      "reported_passed_controls": 18,
+      "reviews": "713/714",
+      "evidence": {
+        "path": "misty-b-identity-offline-2026-12-09/EVIDENCE_REVIEW_CLOSEOUT_713_714.json",
+        "bytes": 3255,
+        "sha256": "950a6f9373967a10426ec5e3c26f11089a914f4ca30a3b18889a310643a8bda6"
+      }
+    },
+    {
+      "component": "Private results writer",
+      "reported_passed_controls": 24,
+      "reviews": "747/748",
+      "evidence": {
+        "path": "misty-private-writer-offline-2026-12-10/REVIEW_CLOSEOUT_747_748.json",
+        "bytes": 1811,
+        "sha256": "f269168bf2d9261f0c2cebfe53e6f1fdfcbc7d6c3e43617196804e574903757b"
+      }
+    },
+    {
+      "component": "Pure authority adapter",
+      "reported_passed_controls": 12,
+      "reviews": "753/754",
+      "evidence": {
+        "path": "misty-adapter-pure-offline-2026-12-10/EVIDENCE_REVIEW_CLOSEOUT_753_754.json",
+        "bytes": 2498,
+        "sha256": "b91b51c6b2fa58a75c924e057c5cfc9c0227d9c51bcac3fe33f6bf0581da7d63"
+      }
+    }
+  ],
+  "other_references": [
+    {
+      "path": "mbot2-one-return-2026-11-27-release-r4/PHYSICAL_CAPTURE_SUMMARY_2026-11-27.json",
+      "bytes": 2654,
+      "sha256": "c55553d6147856a217e36a53357eb4e04e2058043f4ea0a77906abc930986a82"
+    },
+    {
+      "path": "mbot2-one-return-2026-11-27-release-r4/CAPTURE_REVIEW_DISPOSITION_419_420_2026-11-27.json",
+      "bytes": 1929,
+      "sha256": "1b5a213f411abac31695ce633919aa64882e663b49cbbae26cf21e8e79cec297"
+    },
+    {
+      "path": "parallel-parser-misty-2026-11-27/ACCEPTANCE_AND_COMMIT_2026-11-27.json",
+      "bytes": 1485,
+      "sha256": "9a88915576d0795a7b7d9b782b8c2c55bd493e86d5d4d628d05bc28382f04fb8"
+    },
+    {
+      "path": "misty-signer-extension-draft-2026-12-10/REVIEW_CLOSEOUT_759_760.json",
+      "bytes": 2025,
+      "sha256": "13a3a971020be3f3e9906eb5dd212c3bd3509d889340ab8bc7d851e59d51ca5b"
+    },
+    {
+      "path": "historical-signature-real-verification-2026-12-10/EVIDENCE_REVIEW_CLOSEOUT_761_762.json",
+      "bytes": 1691,
+      "sha256": "c960b67c4db2b9feb68f76b73a7cef92ee5658fdd701819d4b18d221f2242769"
+    },
+    {
+      "path": "historical-signature-real-verification-2026-12-10/STARTUP_LOG_REVIEW_CLOSEOUT_767_768.json",
+      "bytes": 1961,
+      "sha256": "ada3ca8ec6a2279206687d340af05e0284689c0dde2f92e613292a6481694da6"
+    },
+    {
+      "path": "startup-two-probe-diagnostic-2026-12-11/REVIEW_CLOSEOUT_771_772.json",
+      "bytes": 1457,
+      "sha256": "707503658988e4654e683265348c3f0cc5f1240ab4a6bf0709cef5d7dbf28402"
+    },
+    {
+      "path": "startup-two-probe-controller-2026-12-12/PACKAGE_R1.json",
+      "bytes": 2182,
+      "sha256": "10e4a6519ae37986fa4d7eab83f14428b674252bf99618eb79dc08ff7f65d920"
+    }
+  ],
+  "warning": "Do not sum controls as distinct behavior coverage. Suites overlap and test synthetic/fixture paths. Historical outcomes are not new execution authority.",
+  "live_robot_proof": "One reviewed mBot USB write/response sample. No completed new dual-robot end-to-end gateway demonstration.",
+  "current_work": "Paused. R3 diagnostic attempt ran once (781/782 accepted evidence, cause unproven); existing-log collector refused at approval_window before querying (785/786). No pending reviews.",
+  "WAS": "Wallet Attached Storage teachingserver; localREADME identifies purpose, durabletree notverified/restored; no OpenWallet conformance claim.",
+  "current_review_state": "773\u2013786 complete; no pending reviews at final shutdown check.",
+  "private_checkpoint_repository": "DebBLabs/soga-private-checkpoints"
+}

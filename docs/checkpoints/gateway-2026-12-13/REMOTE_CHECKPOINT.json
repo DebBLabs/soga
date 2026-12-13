@@ -1,0 +1,12 @@
+{
+  "schema": "private-offdevice-checkpoint-reference-v1",
+  "repository": "DebBLabs/soga-private-checkpoints",
+  "visibility": "private",
+  "commit": "817d80f7aa0afdc25ecc8d1e6dda39d01de4ead5",
+  "remote_head_verified": true,
+  "remote_archive_blob_verified": true,
+  "archived_files": 4461,
+  "archive_bytes": 27738987,
+  "archive_sha256": "d26e5329b7038158bc787006a48d207f59c60b90271d52419778ab8febffe21e",
+  "exclusions": "Rawdatabases/runtimeevidence,keyexports/signatures/operationalapprovals/buildoutputs;notcomplete_diskbackup"
+}
